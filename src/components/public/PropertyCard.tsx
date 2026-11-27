@@ -54,8 +54,18 @@ export default function PropertyCard({
           aria-hidden="true"
         />
 
+        {/* Clicar na foto abre o imovel. Fica escondido do leitor de tela e do
+            teclado de proposito: o titulo e o botao abaixo ja levam ao mesmo
+            lugar, entao aqui seria so repeticao. */}
+        <Link
+          href={`/imoveis/${property.id}`}
+          aria-hidden="true"
+          tabIndex={-1}
+          className="absolute inset-0 z-10"
+        />
+
         {/* Badges */}
-        <div className="absolute top-4 left-4 flex gap-2">
+        <div className="absolute top-4 left-4 z-20 flex gap-2">
           {property.is_opportunity && (
             <span className="bg-navy-900 text-gold-300 px-3 py-1 rounded-full text-xs font-semibold flex items-center gap-1 border border-gold-400/40">
               <Badge className="w-3 h-3" />
@@ -72,7 +82,7 @@ export default function PropertyCard({
         {/* Favorite Button */}
         <button
           onClick={() => onFavoritToggle?.(property.id)}
-          className="absolute top-4 right-4 p-2 bg-white rounded-full shadow hover:bg-gray-100 transition-colors"
+          className="absolute top-4 right-4 z-20 p-2 bg-white rounded-full shadow hover:bg-gray-100 transition-colors"
           aria-label={
             isFavorited
               ? `Remover ${property.title} dos favoritos`
@@ -90,7 +100,7 @@ export default function PropertyCard({
         </button>
 
         {/* Price Badge */}
-        <div className="absolute bottom-4 right-4 bg-gradient-to-r from-gold-400 to-gold-500 text-navy-950 px-4 py-2 rounded-lg font-bold shadow-[var(--shadow-gold)]">
+        <div className="absolute bottom-4 right-4 z-20 bg-gradient-to-r from-gold-400 to-gold-500 text-navy-950 px-4 py-2 rounded-lg font-bold shadow-[var(--shadow-gold)]">
           R$ {property.value.toLocaleString('pt-BR')}
           {property.purpose === 'rent' && (
             <span className="text-xs font-semibold">/mês</span>
@@ -103,8 +113,13 @@ export default function PropertyCard({
         {/* Title and Purpose */}
         <div className="mb-3">
           <div className="flex justify-between items-start gap-2 mb-2">
-            <h3 className="font-bold text-lg text-navy-950 line-clamp-2">
-              {property.title}
+            <h3 className="font-bold text-lg line-clamp-2">
+              <Link
+                href={`/imoveis/${property.id}`}
+                className="text-navy-950 transition-colors hover:text-gold-600"
+              >
+                {property.title}
+              </Link>
             </h3>
             <span className="bg-navy-50 text-navy-900 px-2 py-1 rounded text-xs font-semibold whitespace-nowrap">
               {purposeLabel[property.purpose]}

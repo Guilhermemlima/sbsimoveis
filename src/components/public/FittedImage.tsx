@@ -18,8 +18,8 @@ interface FittedImageProps {
  * preenchidas por uma copia desfocada e ampliada da propria foto, o que evita
  * as tarjas vazias e mantem a vitrine com aparencia uniforme.
  *
- * O fundo pede uma versao minuscula da imagem (sizes="64px"); desfocado,
- * ninguem nota a diferenca e o navegador baixa poucos kB a mais.
+ * O fundo usa a mesma URL da foto da frente, entao o navegador baixa o
+ * arquivo uma vez so e reaproveita.
  */
 export default function FittedImage({
   src,

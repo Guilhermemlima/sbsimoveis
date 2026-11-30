@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { Upload, X, Star, Loader2 } from 'lucide-react';
+import { comprimirImagem } from '@/lib/image-compress';
 import CurrencyInput from '@/components/common/CurrencyInput';
 import { isValidYouTubeUrl } from '@/lib/youtube';
 import type { Property, PropertyImage, PropertyType, PropertyPurpose, PropertyStatus } from '@/types';
@@ -79,10 +80,11 @@ export default function PropertyForm({
   const set = <K extends keyof typeof form>(key: K, value: (typeof form)[K]) =>
     setForm((f) => ({ ...f, [key]: value }));
 
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = Array.from(e.target.files ?? []);
-    setPendingFiles((prev) => [...prev, ...files]);
     e.target.value = '';
+    const reduzidas = await Promise.all(files.map(comprimirImagem));
+    setPendingFiles((prev) => [...prev, ...reduzidas]);
   };
 
   const removePendingFile = (index: number) => {

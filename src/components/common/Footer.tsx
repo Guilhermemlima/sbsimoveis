@@ -152,7 +152,13 @@ export default async function Footer({ userRole = null }: { userRole?: UserRole 
             </a>
           </div>
 
-          <div className="text-sm text-navy-100">
+          <div className="flex flex-col items-center gap-2 text-sm text-navy-100 md:flex-row md:gap-4">
+            {/* A Meta exige o link da politica em todas as paginas para liberar a
+                integracao do WhatsApp, e a LGPD pede o mesmo. */}
+            <Link href="/privacidade" className="hover:text-white transition">
+              Política de Privacidade
+            </Link>
+            <span className="hidden h-3 w-px bg-white/20 md:block" />
             <p>© {new Date().getFullYear()} {settings.company_name}. Todos os direitos reservados.</p>
           </div>
         </div>

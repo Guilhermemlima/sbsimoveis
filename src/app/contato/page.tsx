@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { Mail, Phone, MapPin, Send } from 'lucide-react';
 import Reveal from '@/components/common/Reveal';
 import { useAppSettings } from '@/lib/settings-context';
@@ -254,6 +255,17 @@ export default function ContatoPage() {
                   <Send className="w-4 h-4" />
                   {isSubmitting ? 'Enviando...' : 'Enviar Mensagem'}
                 </button>
+
+                <p className="text-center text-xs text-gray-500">
+                  Ao enviar, você concorda com a nossa{' '}
+                  <Link
+                    href="/privacidade"
+                    className="font-medium text-navy-900 underline decoration-gold-400 underline-offset-2 hover:text-gold-600"
+                  >
+                    Política de Privacidade
+                  </Link>
+                  .
+                </p>
               </form>
             </div>
           </div>
